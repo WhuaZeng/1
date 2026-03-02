@@ -1,0 +1,839 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1350</width>
+    <height>880</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>基于YOLOv8的人脸识别系统</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="background_lab">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>1350</width>
+      <height>880</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">border-image: url(:/images/background.jpg);</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+   <widget class="QLabel" name="txt_lab">
+    <property name="geometry">
+     <rect>
+      <x>470</x>
+      <y>30</y>
+      <width>351</width>
+      <height>61</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">color: rgb(255, 255, 255);
+font: 57 32pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+    </property>
+    <property name="text">
+     <string>人脸识别系统</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="entry_btn">
+    <property name="geometry">
+     <rect>
+      <x>90</x>
+      <y>150</y>
+      <width>210</width>
+      <height>60</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+    </property>
+    <property name="text">
+     <string>人脸信息录入</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="recognition_btn">
+    <property name="geometry">
+     <rect>
+      <x>90</x>
+      <y>300</y>
+      <width>210</width>
+      <height>60</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+    </property>
+    <property name="text">
+     <string>人脸识别</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="management_btn">
+    <property name="geometry">
+     <rect>
+      <x>90</x>
+      <y>450</y>
+      <width>210</width>
+      <height>60</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+    </property>
+    <property name="text">
+     <string>数据库管理</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="exit_btn">
+    <property name="geometry">
+     <rect>
+      <x>90</x>
+      <y>600</y>
+      <width>210</width>
+      <height>60</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+    </property>
+    <property name="text">
+     <string>退出</string>
+    </property>
+   </widget>
+   <widget class="QLCDNumber" name="show_lcd">
+    <property name="geometry">
+     <rect>
+      <x>90</x>
+      <y>750</y>
+      <width>210</width>
+      <height>60</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">color: rgb(255, 255, 255);
+border: none;
+font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+    </property>
+    <property name="inputMethodHints">
+     <set>Qt::ImhNone</set>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::HLine</enum>
+    </property>
+    <property name="digitCount">
+     <number>8</number>
+    </property>
+    <property name="segmentStyle">
+     <enum>QLCDNumber::Flat</enum>
+    </property>
+    <property name="intValue" stdset="0">
+     <number>0</number>
+    </property>
+   </widget>
+   <widget class="QStackedWidget" name="stackedWidget">
+    <property name="geometry">
+     <rect>
+      <x>334</x>
+      <y>132</y>
+      <width>964</width>
+      <height>700</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true"/>
+    </property>
+    <property name="currentIndex">
+     <number>0</number>
+    </property>
+    <widget class="QWidget" name="stackedWidgetPage1">
+     <widget class="QLabel" name="entry_page">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>964</width>
+        <height>700</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">border-image: url(:/images/录入界面.jpg);</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QLabel" name="show_lab">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>0</y>
+        <width>640</width>
+        <height>480</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">border-image: url(:/images/face_background1.jpg);
+border: 2px solid black;
+border-radius: 10px;
+</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="close_cap_btn">
+      <property name="geometry">
+       <rect>
+        <x>450</x>
+        <y>650</y>
+        <width>130</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 10pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>关闭摄像头</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="img_path">
+      <property name="geometry">
+       <rect>
+        <x>230</x>
+        <y>534</y>
+        <width>350</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(255, 255, 255);
+font: 57 10pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_3">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>598</y>
+        <width>201</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>方式二：摄像头</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="save_pic_btn">
+      <property name="geometry">
+       <rect>
+        <x>270</x>
+        <y>650</y>
+        <width>130</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 10pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>拍照</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="open_folder_btn">
+      <property name="geometry">
+       <rect>
+        <x>90</x>
+        <y>534</y>
+        <width>130</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 10pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>上传图片</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="open_cap_btn">
+      <property name="geometry">
+       <rect>
+        <x>90</x>
+        <y>650</y>
+        <width>130</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 10pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>开启摄像头</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_2">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>478</y>
+        <width>201</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>方式一：图片</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="save_person_info_btn">
+      <property name="geometry">
+       <rect>
+        <x>760</x>
+        <y>640</y>
+        <width>130</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 10pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>保存信息</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_8">
+      <property name="geometry">
+       <rect>
+        <x>710</x>
+        <y>420</y>
+        <width>72</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 16pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>年龄：</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_6">
+      <property name="geometry">
+       <rect>
+        <x>710</x>
+        <y>500</y>
+        <width>72</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 16pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>性别：</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="write_name_edit">
+      <property name="geometry">
+       <rect>
+        <x>790</x>
+        <y>340</y>
+        <width>150</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_7">
+      <property name="geometry">
+       <rect>
+        <x>710</x>
+        <y>580</y>
+        <width>72</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 16pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>学号：</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label">
+      <property name="geometry">
+       <rect>
+        <x>710</x>
+        <y>20</y>
+        <width>161</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 18pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>人脸信息</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="write_age_edit">
+      <property name="geometry">
+       <rect>
+        <x>790</x>
+        <y>420</y>
+        <width>150</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="student_id_edit">
+      <property name="geometry">
+       <rect>
+        <x>790</x>
+        <y>580</y>
+        <width>150</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
+     </widget>
+     <widget class="QLabel" name="show_crop_face_lab">
+      <property name="geometry">
+       <rect>
+        <x>715</x>
+        <y>85</y>
+        <width>220</width>
+        <height>220</height>
+       </rect>
+      </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LeftToRight</enum>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">border-image: url(:/images/face_background2.jpg);
+border: 2px solid black;
+border-radius: 10px;</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_5">
+      <property name="geometry">
+       <rect>
+        <x>710</x>
+        <y>340</y>
+        <width>72</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 16pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>姓名：</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_man">
+      <property name="geometry">
+       <rect>
+        <x>790</x>
+        <y>500</y>
+        <width>60</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 16pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>男</string>
+      </property>
+     </widget>
+     <widget class="QRadioButton" name="radioButton_woman">
+      <property name="geometry">
+       <rect>
+        <x>880</x>
+        <y>500</y>
+        <width>60</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 16pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>女</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="stackedWidgetPage2">
+     <widget class="QLabel" name="recognition_page">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>964</width>
+        <height>700</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">border-image: url(:/images/录入界面.jpg);</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="recognition_open_folder_btn">
+      <property name="geometry">
+       <rect>
+        <x>90</x>
+        <y>534</y>
+        <width>130</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 10pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>上传图片</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="recognition_close_cap_btn">
+      <property name="geometry">
+       <rect>
+        <x>390</x>
+        <y>650</y>
+        <width>130</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 10pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>关闭摄像头</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_4">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>478</y>
+        <width>201</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>方式一：图片</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_13">
+      <property name="geometry">
+       <rect>
+        <x>710</x>
+        <y>20</y>
+        <width>161</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 18pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>识别结果</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="recognition_img_path">
+      <property name="geometry">
+       <rect>
+        <x>230</x>
+        <y>534</y>
+        <width>350</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(255, 255, 255);
+font: 57 10pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_14">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>598</y>
+        <width>201</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">color: rgb(255, 255, 255);
+font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>方式二：摄像头</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="recognition_open_cap_btn">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>650</y>
+        <width>130</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 10pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>开启摄像头</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="recognition_show_result_lab">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>0</y>
+        <width>640</width>
+        <height>480</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">border-image: url(:/images/face_background1.jpg);
+border: 2px solid black;
+border-radius: 10px;
+</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignCenter</set>
+      </property>
+     </widget>
+     <widget class="QPlainTextEdit" name="Identification_record">
+      <property name="geometry">
+       <rect>
+        <x>710</x>
+        <y>90</y>
+        <width>231</width>
+        <height>581</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">background-color: rgb(9, 36, 89);
+border-radius: 0px;
+color: rgb(255, 255, 255);
+font: 14pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="plainText">
+       <string/>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="stackedWidgetPage3">
+     <widget class="QTableView" name="table_view">
+      <property name="geometry">
+       <rect>
+        <x>22</x>
+        <y>140</y>
+        <width>935</width>
+        <height>541</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTableView {
+    border: 1px solid rgb(216, 216, 216);/* 设置单元格之间的线条颜色 */
+}
+
+
+/* 只对水平表头设置样式 */
+QHeaderView::section:horizontal {
+    font-weight: bold; /* 表头字体加粗 */
+    border: 1px solid rgb(216, 216, 216); /* 表头边框宽度为 1px */
+    background-color: rgb(170, 255, 255); /* 设置表头背景颜色 */
+}
+
+</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_15">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>964</width>
+        <height>700</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">border-image: url(:/images/纯色界面.jpg);</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="delete_row_btn">
+      <property name="geometry">
+       <rect>
+        <x>580</x>
+        <y>50</y>
+        <width>120</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>删除</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="inquire_sql_btn">
+      <property name="geometry">
+       <rect>
+        <x>420</x>
+        <y>50</y>
+        <width>120</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>查询</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="inquire_edit">
+      <property name="geometry">
+       <rect>
+        <x>89</x>
+        <y>50</y>
+        <width>291</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QLineEdit {
+    border: 2px solid gray;
+    border-radius: 10px;
+    padding: 5px;
+    font-family: '';
+	font: 9pt &quot;HarmonyOS Sans SC&quot;;
+    font-size: 12pt;
+}
+QLineEdit:focus {
+    border-color: blue;
+}
+QLineEdit::placeholder {
+    color: gray;
+    font-style: italic;
+    font-family: '';
+	font: 9pt &quot;HarmonyOS Sans SC&quot;;
+    font-size: 12pt;
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="show_all_data_btn">
+      <property name="geometry">
+       <rect>
+        <x>740</x>
+        <y>50</y>
+        <width>120</width>
+        <height>40</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">font: 57 12pt &quot;HarmonyOS Sans SC Medium&quot;;</string>
+      </property>
+      <property name="text">
+       <string>刷新</string>
+      </property>
+     </widget>
+     <zorder>label_15</zorder>
+     <zorder>table_view</zorder>
+     <zorder>delete_row_btn</zorder>
+     <zorder>inquire_sql_btn</zorder>
+     <zorder>inquire_edit</zorder>
+     <zorder>show_all_data_btn</zorder>
+    </widget>
+   </widget>
+  </widget>
+ </widget>
+ <resources>
+  <include location="FaceNet_qrc.qrc"/>
+ </resources>
+ <connections/>
+</ui>
